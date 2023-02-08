@@ -4,7 +4,7 @@
   "description": "",
   "main": "src",
   "scripts": {
-    "postinstall": "husky install"
+    "prepare": "husky install"
   },
   "repository": {
     "type": "git",
