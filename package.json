@@ -2,9 +2,14 @@
   "name": "nestjs-utility",
   "version": "1.0.0",
   "description": "",
-  "main": "src",
+  "main": "dist/index.js",
+  "files": [
+    "dist/**/*"
+  ],
+  "types": "dist/src/index.d.ts",
   "scripts": {
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "build": "rimraf dist && tsc"
   },
   "repository": {
     "type": "git",
@@ -36,6 +41,9 @@
     "typeorm": "~0.3.0"
   },
   "dependencies": {
-    "husky": "^8.0.3"
+    "@kafkajs/confluent-schema-registry": "^3.3.0",
+    "husky": "^8.0.3",
+    "kafkajs": "^2.2.3",
+    "reflect-metadata": "^0.1.13"
   }
 }
