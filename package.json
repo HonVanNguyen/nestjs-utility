@@ -2,11 +2,11 @@
   "name": "nestjs-utility",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/index.js",
+  "main": "./dist/index.js",
   "files": [
-    "dist/**/*"
+    "./dist/**/*"
   ],
-  "types": "dist/src/index.d.ts",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "prepare": "husky install",
     "build": "rimraf dist && tsc"
