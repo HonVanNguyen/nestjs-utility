@@ -20,6 +20,11 @@ class KafkaConsumer {
     }
     onModuleInit() {
         return __awaiter(this, void 0, void 0, function* () {
+            this.handleSubscribe().catch((error) => console.log('error handle subscribe ', error));
+        });
+    }
+    handleSubscribe() {
+        return __awaiter(this, void 0, void 0, function* () {
             yield this.consumer.connect();
             if (!this.subscribeInfos.size) {
                 log_service_1.logService.warnNotSubcribeAnyTopic();
@@ -60,6 +65,7 @@ class KafkaConsumer {
             log_service_1.logService.consumerDisconnected();
         });
     }
+    // eslint-disable-next-line @typescript-eslint/ban-types
     getContextInstance(context) {
         return __awaiter(this, void 0, void 0, function* () {
             let instance = this.moduleRef.get(context, { strict: false });

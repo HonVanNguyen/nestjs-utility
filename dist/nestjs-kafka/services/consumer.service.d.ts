@@ -10,6 +10,7 @@ export declare class KafkaConsumer implements OnModuleDestroy, OnModuleInit {
     private registry?;
     constructor(consumer: Consumer, subscribeInfos: SubscribeInfoType, moduleRef: ModuleRef, registry?: SchemaRegistry | undefined);
     onModuleInit(): Promise<void>;
+    handleSubscribe(): Promise<void>;
     onModuleDestroy(): Promise<void>;
     private getContextInstance;
 }

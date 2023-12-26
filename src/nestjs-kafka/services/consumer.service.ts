@@ -15,6 +15,12 @@ export class KafkaConsumer implements OnModuleDestroy, OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    this.handleSubscribe().catch((error) =>
+      console.log('error handle subscribe ', error),
+    );
+  }
+
+  async handleSubscribe() {
     await this.consumer.connect();
 
     if (!this.subscribeInfos.size) {
@@ -69,6 +75,7 @@ export class KafkaConsumer implements OnModuleDestroy, OnModuleInit {
     logService.consumerDisconnected();
   }
 
+  // eslint-disable-next-line @typescript-eslint/ban-types
   private async getContextInstance(context: Function) {
     let instance = this.moduleRef.get(context, { strict: false });
 
